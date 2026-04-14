@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cherry Blossom Festival — April 19</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #D4537E;
+    --pink-light: #FBEAF0;
+    --pink-mid: #F4C0D1;
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --purple: #7F77DD;
+    --purple-light: #EEEDFE;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --text: #1a1714;
+    --text-muted: #6b6760;
+    --border: #e8e3de;
+    --bg: #fdfaf7;
+    --card-bg: #fff;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* Petal decorations */
+  .petals-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 0 100% 0 100%;
+    opacity: 0.12;
+    background: var(--pink);
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.12; }
+    90% { opacity: 0.08; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .header .kanji {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    color: var(--pink);
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .header h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .header .date {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+  }
+  .header .divider {
+    width: 40px;
+    height: 1.5px;
+    background: var(--pink-mid);
+    margin: 14px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 68px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .block {
+    display: flex;
+    gap: 0;
+    margin-bottom: 6px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .block:nth-child(1) { animation-delay: 0.1s; }
+  .block:nth-child(2) { animation-delay: 0.15s; }
+  .block:nth-child(3) { animation-delay: 0.2s; }
+  .block:nth-child(4) { animation-delay: 0.25s; }
+  .block:nth-child(5) { animation-delay: 0.3s; }
+  .block:nth-child(6) { animation-delay: 0.35s; }
+  .block:nth-child(7) { animation-delay: 0.4s; }
+
+  .time-col {
+    width: 60px;
+    flex-shrink: 0;
+    padding-top: 15px;
+    text-align: right;
+    padding-right: 0;
+  }
+  .time-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+
+  .dot-col {
+    width: 28px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 19px;
+    gap: 0;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .dot.pink { background: var(--pink); box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--pink-mid); }
+  .dot.green { background: var(--green); box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px #9FE1CB; }
+  .dot.amber { background: var(--amber); box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px #FAC775; }
+  .dot.purple { background: var(--purple); box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px #CECBF6; }
+  .dot.blue { background: var(--blue); box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px #B5D4F4; }
+
+  .card {
+    flex: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-left: 10px;
+    margin-bottom: 8px;
+    transition: box-shadow 0.2s ease;
+  }
+  .card:hover {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    font-family: 'Shippori Mincho', serif;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tag.pink { background: var(--pink-light); color: #993556; }
+  .tag.green { background: var(--green-light); color: #0F6E56; }
+  .tag.amber { background: var(--amber-light); color: #854F0B; }
+  .tag.purple { background: var(--purple-light); color: #534AB7; }
+  .tag.blue { background: var(--blue-light); color: #185FA5; }
+
+  .card-location {
+    font-size: 12px;
+    color: var(--blue);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-location svg { opacity: 0.7; }
+
+  .card-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .card-body ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .card-body li {
+    padding: 2px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .card-body li::before {
+    content: '·';
+    color: var(--pink);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .important {
+    font-size: 12px;
+    color: var(--amber);
+    font-weight: 500;
+    margin-top: 6px;
+  }
+
+  /* Rules footer */
+  .rules {
+    margin-top: 2rem;
+    background: var(--pink-light);
+    border: 1px solid var(--pink-mid);
+    border-radius: 12px;
+    padding: 14px 16px;
+    animation: fadeUp 0.5s ease 0.5s both;
+  }
+  .rules-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pink);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  .rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .rules-list li {
+    font-size: 12.5px;
+    color: #993556;
+    padding: 2.5px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .rules-list li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--pink);
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  /* Footer note */
+  .footer-note {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 12px;
+    color: var(--text-muted);
+    animation: fadeUp 0.5s ease 0.6s both;
+    font-family: 'Shippori Mincho', serif;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 400px) {
+    .page { padding: 2rem 1rem 3rem; }
+    .header h1 { font-size: 24px; }
+    .timeline::before { left: 60px; }
+    .time-col { width: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Falling petals -->
+<div class="petals-bg" id="petals"></div>
+
+<div class="page">
+
+  <header class="header">
+    <span class="kanji">さくらまつり</span>
+    <h1>Cherry Blossom Festival</h1>
+    <p class="date">Saturday, April 19 &nbsp;·&nbsp; Japantown, San Francisco</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="timeline">
+
+    <div class="block">
+      <div class="time-col"><span class="time-label">10:30<br>AM</span></div>
+      <div class="dot-col"><div class="dot pink"></div></div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Meet up</span>
+          <span class="tag pink">Regroup</span>
+        </div>
+        <div class="card-location">
+          <svg width="10" height="12" viewBox="0 0 10 12" fill="none"><path d="M5 0C2.24 0 0 2.24 0 5c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5zm0 6.5A1.5 1.5 0 1 1 5 3.5a1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg>
+          Japan Center Mall
+        </div>
+        <div class="card-body">Quick hellos, then split into mini groups of 3–5 people.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="time-col"><span class="time-label">10:45<br>AM</span></div>
+      <div class="dot-col"><div class="dot green"></div></div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Explore</span>
+          <span class="tag green">Mini groups</span>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Osaka Way — origami</li>
+            <li>Japan Center — shops + exhibits</li>
+            <li>Post Street — merch / yukata</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="time-col"><span class="time-label">12:30<br>PM</span></div>
+      <div class="dot-col"><div class="dot pink"></div></div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Regroup + food</span>
+          <span class="tag pink">Regroup</span>
+        </div>
+        <div class="card-location">
+          <svg width="10" height="12" viewBox="0 0 10 12" fill="none"><path d="M5 0C2.24 0 0 2.24 0 5c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5zm0 6.5A1.5 1.5 0 1 1 5 3.5a1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg>
+          Japan Center Mall
+        </div>
+        <div class="card-body">Headcount + quick reset. Grab food in mini groups — lines get long, so split up. <span class="important">Back by 1:15 PM.</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="time-col"><span class="time-label">1:15<br>PM</span></div>
+      <div class="dot-col"><div class="dot purple"></div></div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Grand Parade</span>
+          <span class="tag purple">All together</span>
+        </div>
+        <div class="card-body">Walk over together. Parade kicks off around 1:30 PM.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="time-col"><span class="time-label">3:00<br>PM</span></div>
+      <div class="dot-col"><div class="dot pink"></div></div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Regroup</span>
+          <span class="tag pink">Regroup</span>
+        </div>
+        <div class="card-location">
+          <svg width="10" height="12" viewBox="0 0 10 12" fill="none"><path d="M5 0C2.24 0 0 2.24 0 5c0 3.75 5 7 5 7s5-3.25 5-7c0-2.76-2.24-5-5-5zm0 6.5A1.5 1.5 0 1 1 5 3.5a1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg>
+          Webster Street Stage
+        </div>
+        <div class="card-body">Rest up and find everyone.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="time-col"><span class="time-label">3:30<br>PM</span></div>
+      <div class="dot-col"><div class="dot purple"></div></div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Group events</span>
+          <span class="tag purple">All together</span>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>3:30 PM — Comedy show</li>
+            <li>4:30 PM — Raffle drawing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="time-col"><span class="time-label">5:00<br>PM</span></div>
+      <div class="dot-col"><div class="dot blue"></div></div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Free time</span>
+          <span class="tag blue">Optional</span>
+        </div>
+        <div class="card-body">Explore, grab dessert, chill. Optional meetup at 5:45 PM if you want to regroup one last time.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rules">
+    <div class="rules-title">Quick reminders</div>
+    <ul class="rules-list">
+      <li>Stay with your mini group</li>
+      <li>Don't be late to regroups — especially 1:15 PM</li>
+      <li>Text if anything changes</li>
+    </ul>
+  </div>
+
+  <p class="footer-note">Easy day — just stick to the regroup times 🌸</p>
+
+</div>
+
+<script>
+  const petalContainer = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 8 + Math.random() * 10;
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      width: ${size}px;
+      height: ${size}px;
+      animation-duration: ${8 + Math.random() * 12}s;
+      animation-delay: ${-Math.random() * 15}s;
+      transform: rotate(${Math.random() * 360}deg);
+      opacity: ${0.06 + Math.random() * 0.1};
+    `;
+    petalContainer.appendChild(p);
+  }
+</script>
+</body>
+</html>
